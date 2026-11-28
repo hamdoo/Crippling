@@ -28,7 +28,6 @@ NIU_CHART_DATA: Dict[str, Dict[str, Any]] = {
     "2024-T3 or T4 Extrusion": {
         "form": "Extrusion",
         "curve_id": "1",
-        "default_fcy": 38.0,
         "One Edge Free": {
             "cutoff": 10.327,
             "p1": (10.327, 37.8236),
@@ -43,7 +42,6 @@ NIU_CHART_DATA: Dict[str, Dict[str, Any]] = {
     "7075-T6 Extrusion": {
         "form": "Extrusion",
         "curve_id": "2",
-        "default_fcy": 70.0,
         "One Edge Free": {
             "cutoff": 7.31749,
             "p1": (7.31749, 70.0),
@@ -58,7 +56,6 @@ NIU_CHART_DATA: Dict[str, Dict[str, Any]] = {
     "7178-T6 Extrusion": {
         "form": "Extrusion",
         "curve_id": "3",
-        "default_fcy": 78.0,
         "One Edge Free": {
             "cutoff": 6.89378,
             "p1": (6.89378, 78.2431),
@@ -73,7 +70,6 @@ NIU_CHART_DATA: Dict[str, Dict[str, Any]] = {
     "2024-T3 Clad Sheet and Plates": {
         "form": "Sheet & Plate",
         "curve_id": "1",
-        "default_fcy": 37.0,
         "One Edge Free": {
             "cutoff": 8.62682,
             "p1": (8.62682, 36.9352),
@@ -88,7 +84,6 @@ NIU_CHART_DATA: Dict[str, Dict[str, Any]] = {
     "7075-T6 Bare Sheet and Plates": {
         "form": "Sheet & Plate",
         "curve_id": "2",
-        "default_fcy": 69.0,
         "One Edge Free": {
             "cutoff": 5.76964,
             "p1": (5.76964, 68.8569),
@@ -100,18 +95,6 @@ NIU_CHART_DATA: Dict[str, Dict[str, Any]] = {
             "p2": (176.008, 9.95295),
         },
     },
-}
-
-# Common aerospace material quick-presets for Needham & Gerard (typical MMPDS values, ksi)
-MATERIAL_PRESETS: Dict[str, Dict[str, float]] = {
-    "Custom": {"E": 10500.0, "Fcy": 70.0},
-    "2024-T3 Sheet/Plate (Typical)": {"E": 10700.0, "Fcy": 40.0},
-    "2024-T3 Clad Sheet (Typical)": {"E": 10500.0, "Fcy": 37.0},
-    "2024-T3511 Extrusion (Typical)": {"E": 10800.0, "Fcy": 42.0},
-    "7075-T6 Bare Sheet (Typical)": {"E": 10500.0, "Fcy": 69.0},
-    "7075-T6 Clad Sheet (Typical)": {"E": 10300.0, "Fcy": 66.0},
-    "7075-T6511 Extrusion (Typical)": {"E": 10700.0, "Fcy": 72.0},
-    "7178-T6 Extrusion (Typical)": {"E": 10500.0, "Fcy": 78.0},
 }
 
 # Needham Method — Ce coefficients
@@ -347,7 +330,6 @@ GERARD_CONFIG: Dict[str, Dict[str, Any]] = {
     "Angles": {
         "case_key": "Distorted",
         "cutoff_factor": 0.7,
-        "default_g": 2.0,
         "uses_g": True,
         "fig_ref": "Bruhn Fig. C7.7",
         "note": "Basic angle section: g = 2 flanges + 0 cuts = 2.",
@@ -355,7 +337,6 @@ GERARD_CONFIG: Dict[str, Dict[str, Any]] = {
     "V Groove Plates": {
         "case_key": "Distorted",
         "cutoff_factor": 1.0,
-        "default_g": 3.0,
         "uses_g": True,
         "fig_ref": "Bruhn Fig. C7.7",
         "note": "Count total flanges plus cuts required to decompose into basic angles.",
@@ -363,7 +344,6 @@ GERARD_CONFIG: Dict[str, Dict[str, Any]] = {
     "Multi-Corner Sections, Including Tubes": {
         "case_key": "Distorted",
         "cutoff_factor": 0.8,
-        "default_g": 12.0,
         "uses_g": True,
         "fig_ref": "Bruhn Fig. C7.7",
         "note": "Square/rectangular tube: 8 flanges + 4 cuts -> g = 12.",
@@ -371,7 +351,6 @@ GERARD_CONFIG: Dict[str, Dict[str, Any]] = {
     "Stiffened Panels": {
         "case_key": "Distorted",
         "cutoff_factor": 1.0,
-        "default_g": 3.0,
         "uses_g": True,
         "fig_ref": "Bruhn Fig. C7.7",
         "note": "Sum the flanges and cuts of the stiffened panel cross-section.",
@@ -379,7 +358,6 @@ GERARD_CONFIG: Dict[str, Dict[str, Any]] = {
     "Tee, Cruciform and H Sections": {
         "case_key": "Straight",
         "cutoff_factor": 0.8,
-        "default_g": 3.0,
         "uses_g": True,
         "fig_ref": "Bruhn Fig. C7.8",
         "note": "Straight unloaded edges: Tee g=3, Cruciform g=4, H-Section g=7.",
@@ -387,7 +365,6 @@ GERARD_CONFIG: Dict[str, Dict[str, Any]] = {
     "2 Corner Sections (Zee, J, Channels)": {
         "case_key": "Two-Corner",
         "cutoff_factor": 0.9,
-        "default_g": None,
         "uses_g": False,
         "fig_ref": "Bruhn Fig. C7.9",
         "note": "Two-corner formula (Fig. C7.9) does not require the g-factor.",
