@@ -387,8 +387,8 @@ with tab_niu:
             min_value=0.00001,
             max_value=500.0,
             value=st.session_state["niu_fcy"],
-            step=0.00001,
-            format="%.5f",
+            step=0.01,
+            format="%.2f",
             placeholder="Enter Fcy (ksi)",
             key=f"niu_fcy_input_{ver}",
         )
