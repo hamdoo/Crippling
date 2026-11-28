@@ -771,28 +771,28 @@ def solve_gerard(
 def format_niu_report(res: NiuResult) -> str:
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     lines = [
-        "=" * 76,
+        "=" * 82,
         "NIU CRIPPLING ANALYSIS REPORT",
         f"Date: {now}",
         "Methodology: M. C.-Y. Niu, Airframe Structural Design, Section 5.3",
-        "=" * 76,
+        "=" * 82,
         "",
         f"Material: {res.material}",
-        f"Yield Stress (Fcy): {res.fcy:.2f} ksi",
+        f"Yield Stress (Fcy): {res.fcy:.5f} ksi",
         "",
-        "-" * 76,
-        f"{'Seg #':<7} {'Edge Type':<18} {'bi (in)':<10} {'ti (in)':<10} {'b/t':<9} {'Fcci (ksi)':<10}",
-        "-" * 76,
+        "-" * 82,
+        f"{'Seg #':<7} {'Edge Condition':<18} {'bi (in)':<12} {'ti (in)':<12} {'b/t':<10} {'Fcci (ksi)':<12}",
+        "-" * 82,
     ]
     for s in res.segments:
         lines.append(
-            f"{s.index:<7} {s.edge:<18} {s.b:<10.4f} {s.t:<10.4f} {s.bt:<9.2f} {s.fcc:<10.2f}"
+            f"{s.index:<7} {s.edge:<18} {s.b:<12.5f} {s.t:<12.5f} {s.bt:<10.3f} {s.fcc:<12.2f}"
         )
     lines.extend([
-        "-" * 76,
-        f"Total Area: {res.total_area:.4f} in^2",
+        "-" * 82,
+        f"Total Area: {res.total_area:.5f} in^2",
         f"FINAL RESULT: Fcc total = {res.fcc_total:.2f} ksi",
-        "=" * 76,
+        "=" * 82,
     ])
     return "\n".join(lines)
 
@@ -800,37 +800,37 @@ def format_niu_report(res: NiuResult) -> str:
 def format_needham_report(res: NeedhamResult) -> str:
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     lines = [
-        "=" * 88,
+        "=" * 98,
         "NEEDHAM CRIPPLING ANALYSIS REPORT",
         f"Date: {now}",
         "Methodology: E. F. Bruhn Section C7.2 & R. A. Needham (April 1954)",
-        "=" * 88,
+        "=" * 98,
         "",
-        f"Elastic Modulus (E): {res.E:.2f} ksi",
-        f"Yield Stress (Fcy): {res.fcy:.2f} ksi",
+        f"Elastic Modulus (E): {res.E:.5f} ksi",
+        f"Yield Stress (Fcy): {res.fcy:.5f} ksi",
         "",
-        "-" * 88,
-        f"{'Unit #':<7} {'Edge Condition':<18} {'a (in)':<9} {'b (in)':<9} {'t (in)':<9} {'b`/t':<8} {'Fcc,f':<10} {'Fcc,g':<10}".replace("`", "'"),
-        "-" * 88,
+        "-" * 98,
+        f"{'Unit #':<7} {'Edge Condition':<18} {'a (in)':<11} {'b (in)':<11} {'t (in)':<11} {'b`/t':<9} {'Fcc,f':<10} {'Fcc,g':<10}".replace("`", "'"),
+        "-" * 98,
     ]
     for u in res.units:
         lines.append(
-            f"{u.index:<7} {u.edge:<18} {u.a:<9.4f} {u.b:<9.4f} {u.t:<9.4f} "
-            f"{u.bp_t:<8.2f} {u.fcc_formula:<10.2f} {u.fcc_graph:<10.2f}"
+            f"{u.index:<7} {u.edge:<18} {u.a:<11.5f} {u.b:<11.5f} {u.t:<11.5f} "
+            f"{u.bp_t:<9.3f} {u.fcc_formula:<10.2f} {u.fcc_graph:<10.2f}"
         )
     lines.extend([
-        "-" * 88,
-        f"Total Area: {res.total_area:.4f} in^2",
+        "-" * 98,
+        f"Total Area: {res.total_area:.5f} in^2",
         f"FINAL RESULT: Fcc (Formula) = {res.fcc_formula:.2f} ksi | Fcc (Graph) = {res.fcc_graph:.2f} ksi",
         f"Recommended Design Value: Fcc = {res.fcc_recommended:.2f} ksi",
-        "=" * 88,
+        "=" * 98,
     ])
     return "\n".join(lines)
 
 
 def format_gerard_report(res: GerardResult) -> str:
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    g_str = f"{res.g:.3g}" if res.g is not None else "N/A (2-Corner Section)"
+    g_str = f"{res.g:.5f}" if res.g is not None else "N/A (2-Corner Section)"
     lines = [
         "=" * 76,
         "GERARD CRIPPLING ANALYSIS REPORT",
@@ -840,11 +840,11 @@ def format_gerard_report(res: GerardResult) -> str:
         "",
         f"Section Type: {res.section_type}",
         f"g factor: {g_str}",
-        f"Area (A): {res.A:.4f} in^2",
-        f"Thickness (t): {res.t:.4f} in",
-        f"Elastic Modulus (E): {res.E:.2f} ksi",
-        f"Yield Stress (Fcy): {res.fcy:.2f} ksi",
-        f"Dimensionless Parameter (X): {res.x_param:.4f}",
+        f"Area (A): {res.A:.5f} in^2",
+        f"Thickness (t): {res.t:.5f} in",
+        f"Elastic Modulus (E): {res.E:.5f} ksi",
+        f"Yield Stress (Fcy): {res.fcy:.5f} ksi",
+        f"Dimensionless Parameter (X): {res.x_param:.5f}",
         "",
         "-" * 76,
         f"Fcc (Formula) = {res.fcc_formula_raw:.2f} ksi",
