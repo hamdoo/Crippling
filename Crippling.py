@@ -1,5 +1,5 @@
 """
-Crippling Stress Analysis Tool — Streamlit Web Application (v5.0 Desktop)
+Crippling Stress Analysis Tool — Streamlit Web Application (v5.1 Desktop)
 =========================================================================
 Desktop-optimized aerospace structural analysis web tool implementing:
   • Niu Method (Airframe Structural Design, Section 5.3)
@@ -19,7 +19,7 @@ import streamlit as st
 import diagrams
 import solver
 
-APP_VERSION = "v5.0"
+APP_VERSION = "v5.1"
 
 # =============================================================================
 # PAGE CONFIGURATION & DESKTOP STYLING
@@ -36,6 +36,10 @@ CUSTOM_CSS = """
 <style>
     .stApp {
         background-color: #FFFFFF;
+    }
+    .block-container {
+        padding-left: 2.2rem !important;
+        padding-right: 2.2rem !important;
     }
     .app-header {
         background: linear-gradient(135deg, #102A43 0%, #1565C0 100%);
@@ -122,24 +126,39 @@ CUSTOM_CSS = """
         background-color: #F1F5F9;
         border: 1px solid #CBD5E1;
         border-radius: 6px;
-        padding: 0.42rem 0.55rem;
-        font-size: 0.85rem;
+        height: 38px;
+        padding: 0 0.3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.83rem;
         font-weight: 700;
         color: #1E293B;
         text-align: center;
+        white-space: nowrap !important;
+        word-break: keep-all !important;
+        overflow-wrap: normal !important;
         margin-bottom: 0.35rem;
     }
     .tbl-idx {
         height: 38px;
+        padding: 0 0.25rem;
         display: flex;
         align-items: center;
         justify-content: center;
         background-color: #F8FAFC;
         border: 1px solid #E2E8F0;
         border-radius: 6px;
-        font-size: 0.86rem;
+        font-size: 0.85rem;
         font-weight: 700;
         color: #334155;
+        white-space: nowrap !important;
+        word-break: keep-all !important;
+        overflow-wrap: normal !important;
+    }
+    /* Tighter inter-column spacing inside input forms so all columns stay wide & horizontal */
+    div[data-testid="stForm"] [data-testid="stHorizontalBlock"] {
+        gap: 0.5rem !important;
     }
     /* Crisp green Run Calculation submit button */
     div[data-testid="stFormSubmitButton"] > button {
@@ -391,7 +410,7 @@ with tab_niu:
     st.markdown("#### Niu Segment-by-Segment Crippling Analysis")
     st.caption("Reference: M. C.-Y. Niu, *Airframe Structural Design*, Section 5.3 (Figures 5.3.2 & 5.3.3).")
 
-    col_left, col_right = st.columns([1.08, 1.0], gap="large")
+    col_left, col_right = st.columns([1.22, 1.0], gap="medium")
 
     with col_left:
         st.markdown("##### 1. Material & Segment Count")
@@ -418,7 +437,7 @@ with tab_niu:
 
         st.markdown("##### 2. Yield Stress & Segment Breakdown Table")
         edge_opts_niu = ["One Edge Free", "No Edge Free"]
-        niu_col_spec = [0.55, 2.20, 1.45, 1.45]
+        niu_col_spec = [0.85, 2.25, 1.35, 1.35]
 
         with st.form(key=f"niu_form_{ver}", clear_on_submit=False):
             niu_fcy_raw = st.text_input(
@@ -625,7 +644,7 @@ with tab_needham:
     st.markdown("#### Needham Basic Angle Units Crippling Analysis")
     st.caption("Reference: E. F. Bruhn, *Analysis and Design of Flight Vehicle Structures*, Section C7.2 & R. A. Needham (April 1954).")
 
-    ncol_l, ncol_r = st.columns([1.14, 1.0], gap="large")
+    ncol_l, ncol_r = st.columns([1.28, 1.0], gap="medium")
 
     with ncol_l:
         st.markdown("##### 1. Angle Units Count")
@@ -643,7 +662,7 @@ with tab_needham:
 
         st.markdown("##### 2. Material Properties & Angle Units Table")
         edge_opts_need = ["Two Edges Free", "One Edge Free", "No Edge Free"]
-        need_col_spec = [0.52, 2.05, 1.18, 1.18, 1.18]
+        need_col_spec = [0.82, 2.18, 1.08, 1.08, 1.08]
 
         with st.form(key=f"needham_form_{ver}", clear_on_submit=False):
             mc1, mc2 = st.columns(2)
