@@ -1,5 +1,5 @@
 """
-Crippling Stress Analysis Tool — Streamlit Web Application (v5.1 Desktop)
+Crippling Stress Analysis Tool — Streamlit Web Application (v5.2 Desktop)
 =========================================================================
 Desktop-optimized aerospace structural analysis web tool implementing:
   • Niu Method (Airframe Structural Design, Section 5.3)
@@ -19,7 +19,7 @@ import streamlit as st
 import diagrams
 import solver
 
-APP_VERSION = "v5.1"
+APP_VERSION = "v5.2"
 
 # =============================================================================
 # PAGE CONFIGURATION & DESKTOP STYLING

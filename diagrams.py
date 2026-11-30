@@ -602,13 +602,17 @@ def draw_needham_guide() -> plt.Figure:
         pts.append((x, 1.50))
     _draw_thick_path(ax, pts)
 
-    _draw_dim_h(ax, -t / 2, 2.00, 1.98, 1.50 + t / 2, 1.50 + t / 2, r"$b$", text_offset=0.22, fontsize=11.5)
-    _draw_dim_v(ax, -0.58, 0.0, 1.50 + t / 2, -t / 2, -t / 2, r"$a$", text_offset=-0.25, fontsize=11.5)
-    _draw_thickness_v(ax, 1.75, 1.50 - t / 2, 1.50 + t / 2, r"$t$", elbow_dx=0.28, elbow_dy=-0.25, fontsize=10.5)
+    # Extend mid-plane centerlines subtly to their intersection (0.0, 1.50)
+    ax.plot([0.0, 0.0], [1.50 - r_m, 1.50], color=INK_MUTED, ls=(0, (3, 2)), lw=0.75, alpha=0.85)
+    ax.plot([0.0, r_m], [1.50, 1.50], color=INK_MUTED, ls=(0, (3, 2)), lw=0.75, alpha=0.85)
+    # Dimensions a and b measured from free leg ends to the mid-plane (centerline) of the mating leg
+    _draw_dim_h(ax, 0.0, 2.00, 2.10, 1.50, 1.50 + t / 2, r"$b$", text_offset=0.22, fontsize=11.5)
+    _draw_dim_v(ax, -0.58, 0.0, 1.50, -t / 2, 0.0, r"$a$", text_offset=-0.25, fontsize=11.5)
+    _draw_thickness_v(ax, 1.68, 1.50 - t / 2, 1.50 + t / 2, r"$t$", elbow_dx=0.28, elbow_dy=-0.25, fontsize=10.5)
     ax.text(0.85, -0.52, "Basic Angle Unit\nTwo Edges Free", ha="center", va="top",
             fontsize=10.8, fontweight="bold", color=INK_DARK)
     ax.set_xlim(-1.05, 2.55)
-    ax.set_ylim(-1.15, 2.45)
+    ax.set_ylim(-1.15, 2.55)
 
     # --- Panel 2: Channel -> Two Angle Units (One Edge Free) ---
     ax = axes[1]
@@ -638,7 +642,7 @@ def draw_needham_guide() -> plt.Figure:
     ax.text(1.50, -0.52, "Basic Angle Unit\nOne Edge Free", ha="center", va="top",
             fontsize=10.8, fontweight="bold", color=INK_DARK)
     ax.set_xlim(-0.85, 3.85)
-    ax.set_ylim(-1.15, 2.45)
+    ax.set_ylim(-1.15, 2.55)
 
     # --- Panel 3: Closed Box -> 4 Angle Units (No Edge Free) ---
     ax = axes[2]
@@ -668,7 +672,7 @@ def draw_needham_guide() -> plt.Figure:
     ax.text(0.0, -0.52, "Basic Angle Unit\nNo Edge Free", ha="center", va="top",
             fontsize=10.8, fontweight="bold", color=INK_DARK)
     ax.set_xlim(-1.95, 2.25)
-    ax.set_ylim(-1.15, 2.45)
+    ax.set_ylim(-1.15, 2.55)
 
     fig.tight_layout(pad=0.6)
     return fig
@@ -793,11 +797,16 @@ def draw_needham_chart(needham_result: Optional[NeedhamResult] = None) -> plt.Fi
     normal = np.column_stack([-tang[:, 1], tang[:, 0]])
     poly = np.vstack([cl + normal * (t_in / 2), (cl - normal * (t_in / 2))[::-1]])
     ax_in.add_patch(patches.Polygon(poly, closed=True, facecolor=FILL_SECTION, edgecolor=INK_DARK, lw=1.2))
+    # Mid-plane centerline & subtle corner projection to (0.0, 0.0)
+    ax_in.plot(cl[:, 0], cl[:, 1], color=INK_MUTED, ls=(0, (4, 2.5)), lw=0.7)
+    ax_in.plot([0.0, 0.0], [0.0, r_in], color=INK_MUTED, ls=(0, (3, 2)), lw=0.7, alpha=0.85)
+    ax_in.plot([0.0, r_in], [0.0, 0.0], color=INK_MUTED, ls=(0, (3, 2)), lw=0.7, alpha=0.85)
     # Bend radius center crosshair
     ax_in.plot([r_in - 0.12, r_in + 0.12], [r_in, r_in], color=INK_MUTED, lw=0.8)
     ax_in.plot([r_in, r_in], [r_in - 0.12, r_in + 0.12], color=INK_MUTED, lw=0.8)
-    _draw_dim_v(ax_in, -0.58, -t_in / 2, 1.65, -t_in / 2, -t_in / 2, r"$a$", text_offset=-0.24, fontsize=10.5)
-    _draw_dim_h(ax_in, -t_in / 2, 2.35, -0.55, -t_in / 2, -t_in / 2, r"$b$", text_offset=-0.24, fontsize=10.5)
+    # Dimensions a and b measured from free leg ends to the mid-plane (centerline) of the mating leg
+    _draw_dim_v(ax_in, -0.58, 0.0, 1.65, 0.0, -t_in / 2, r"$a$", text_offset=-0.24, fontsize=10.5)
+    _draw_dim_h(ax_in, 0.0, 2.35, -0.55, 0.0, -t_in / 2, r"$b$", text_offset=-0.24, fontsize=10.5)
     _draw_thickness_h(ax_in, 1.30, -t_in / 2, t_in / 2, r"$t$", label_side="right", fontsize=10)
     ax_in.set_xlim(-1.10, 2.70)
     ax_in.set_ylim(-1.00, 1.95)
