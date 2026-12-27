@@ -23,7 +23,7 @@ from typing import Any, Dict, List, Optional, Tuple
 # 1. DATABASES & REFERENCE CONSTANTS
 # =============================================================================
 
-# Niu Method — Digitized log-log curves (Fig. 5.3.2 Extrusions, Fig. 5.3.3 Formed)
+# Niu Method — Digitized log-log curves (Fig. 5.3.4 Extrusions, Fig. 5.3.5 Formed)
 NIU_CHART_DATA: Dict[str, Dict[str, Any]] = {
     "2024-T3 or T4 Extrusion": {
         "form": "Extrusion",

@@ -540,9 +540,9 @@ def draw_niu_chart(
     ax.set_xlabel(r"Element Slenderness Ratio, $b / t$", fontsize=11.5, fontweight="bold", color=INK_DARK, labelpad=8)
     ax.set_ylabel(r"Crippling Stress, $F_{cc}$ (ksi)", fontsize=11.5, fontweight="bold", color=INK_DARK, labelpad=8)
     title = (
-        "Niu Method — Aluminum Extrusion Alloys (Fig. 5.3.2)"
+        "Niu Method — Aluminum Extrusion Alloys (Fig. 5.3.4)"
         if is_ext
-        else "Niu Method — Aluminum Sheet & Plate Alloys (Fig. 5.3.3)"
+        else "Niu Method — Aluminum Sheet & Plate Alloys (Fig. 5.3.5)"
     )
     ax.set_title(title, fontsize=12.5, fontweight="bold", color=INK_DARK, pad=10)
 
@@ -699,7 +699,7 @@ def draw_needham_chart(needham_result: Optional[NeedhamResult] = None) -> plt.Fi
         st = curve_styles[name]
         ax.plot(xs, ys, color=st["color"], ls=st["ls"], lw=st["lw"], label=name, zorder=4)
 
-    # Classic alloy cutoff reference lines on Bruhn Fig. C7.2
+    # Classic alloy cutoff reference lines on Bruhn Fig. C7.3
     ax.plot([0.0, 7.5], [0.0815, 0.0815], color=INK_DARK, lw=1.35)
     ax.text(8.3, 0.0815, "75S-T6 CLAD", fontsize=9.2, fontweight="bold", va="center", color=INK_DARK)
 
@@ -768,7 +768,7 @@ def draw_needham_chart(needham_result: Optional[NeedhamResult] = None) -> plt.Fi
 
     ax.set_xlabel(r"Effective Slenderness Ratio, $\dfrac{b'}{t} = \dfrac{a + b}{2t}$", fontsize=12, fontweight="bold", color=INK_DARK, labelpad=8)
     ax.set_ylabel(r"Dimensionless Crippling Stress, $\dfrac{F_{cc}}{\sqrt{F_{cy}\,E}}$", fontsize=12, fontweight="bold", color=INK_DARK, labelpad=8)
-    ax.set_title("Needham Dimensionless Crippling Curve (Bruhn Fig. C7.2)", fontsize=13, fontweight="bold", color=INK_DARK, pad=10)
+    ax.set_title("Needham Dimensionless Crippling Curve (Bruhn Fig. C7.3)", fontsize=13, fontweight="bold", color=INK_DARK, pad=10)
 
     # Crisp Inset Angle Sketch in upper-right white box
     ax_in = ax.inset_axes([0.50, 0.56, 0.45, 0.39])
