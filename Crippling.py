@@ -408,7 +408,7 @@ ver = st.session_state["import_ver"]
 # -----------------------------------------------------------------------------
 with tab_niu:
     st.markdown("#### Niu Segment-by-Segment Crippling Analysis")
-    st.caption("Reference: M. C.-Y. Niu, *Airframe Structural Design*, Section 5.3 (Figures 5.3.2 & 5.3.3).")
+    st.caption("Reference: M. C.-Y. Niu, *Airframe Structural Design*, Section 5.3 (Figures 5.3.4 & 5.3.5).")
 
     col_left, col_right = st.columns([1.22, 1.0], gap="medium")
 
@@ -753,7 +753,7 @@ with tab_needham:
         st.info("Enter **E (ksi)**, **Fcy (ksi)**, complete the angle unit rows (`Edge Condition`, `a`, `b`, `t`), then click **▶ RUN CALCULATION**.")
         st.image(
             get_blank_needham_chart_png(),
-            caption="Needham Dimensionless Crippling Curve (Bruhn Fig. C7.2).",
+            caption="Needham Dimensionless Crippling Curve (Bruhn Fig. C7.3).",
             use_container_width=True,
         )
     else:
@@ -869,7 +869,7 @@ with tab_needham:
                 need_chart_png = diagrams.fig_to_png_bytes(need_fig, dpi=260)
                 st.image(
                     need_chart_png,
-                    caption="Needham Dimensionless Crippling Curve (Bruhn Fig. C7.2) with plotted angle units.",
+                    caption="Needham Dimensionless Crippling Curve (Bruhn Fig. C7.3) with plotted angle units.",
                     use_container_width=True,
                 )
 
@@ -1167,8 +1167,8 @@ with tab_ref:
     )
     st.markdown("</div>", unsafe_allow_html=True)
     st.markdown(
-        "Each flat element's $F_{cci}$ is read from the log-log alloy curves (Fig. 5.3.2 for extrusions; "
-        "Fig. 5.3.3 for formed sheet & plates) based on $b_i / t_i$ and edge support (`One Edge Free` vs. `No Edge Free`), "
+        "Each flat element's $F_{cci}$ is read from the log-log alloy curves (Fig. 5.3.4 for extrusions; "
+        "Fig. 5.3.5 for formed sheet & plates) based on $b_i / t_i$ and edge support (`One Edge Free` vs. `No Edge Free`), "
         "capped at compressive yield stress $F_{cy}$."
     )
 
