@@ -2,7 +2,7 @@
 
 A desktop-oriented web application for aerospace thin-walled compression member **crippling stress ($F_{cc}$)** analysis implementing three classical methods:
 
-1. **Niu Method** — M. C.-Y. Niu, *Airframe Structural Design*, Section 5.3 (Figs. 5.3.2 & 5.3.3)
+1. **Niu Method** — M. C.-Y. Niu, *Airframe Structural Design*, Section 5.3 (Figs. 5.3.4 & 5.3.5)
 2. **Needham Method** — E. F. Bruhn, Section C7.2 & R. A. Needham (April 1954)
 3. **Gerard Method** — E. F. Bruhn, Sections C7.4, C7.6 (Table C7.1, Figs. C7.7–C7.9) & G. Gerard (January 1958)
 
